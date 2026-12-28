@@ -40,13 +40,16 @@
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
 <style>
-  #services .research-demo { max-width: 800px; margin: 0 auto 40px; text-align: center; }
   #services .icon-box { width: 100%; border-top: 5px solid var(--accent); border-radius: 10px; padding-top: 30px; transition: transform .25s, box-shadow .25s; }
   #services .icon-box:hover { transform: translateY(-8px); box-shadow: 0 14px 32px rgba(0,0,0,.14); }
   #services .icon-box .icon i { color: var(--accent); font-size: 40px; }
   #services .card-summary { font-size: 16px; min-height: 3em; }
   #services .card-tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0; margin: 14px 0; }
   #services .card-tags li { font-size: 12px; font-weight: 600; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 20px; }
+  #services .card-video { margin-bottom: 14px; border-radius: 8px; overflow: hidden; }
+  #services .card-figure { border: 1px solid #ddd; background: #fff; cursor: zoom-in; }
+  #services .card-figure img { object-fit: contain; }
+  #services .card-hint { font-size: 12px; color: #777; margin: -8px 0 12px; }
   #services summary { cursor: pointer; color: var(--accent); font-weight: 600; }
   #services details p { margin-top: 10px; text-align: left; }
   #services .card-link { display: inline-block; margin-top: 14px; padding: 6px 18px; border-radius: 20px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; }
@@ -103,14 +106,6 @@
           <!-- <p>My Google Scholar page is linked <a href="https://scholar.google.com/citations?user=4m5OT3YAAAAJ&hl=en&oi=ao">here</a>  and ORCID profile is linked <a href="https://orcid.org/0000-0001-7528-4616">here</a>.</p> -->
         </div>
 
-        <div class="research-demo">
-          <h3>Demo: AntiCopyPaster 2.0</h3>
-          <p>See how duplicated code is detected and refactored as soon as it is pasted.</p>
-          <div class="ratio ratio-16x9">
-            <iframe src="https://www.youtube-nocookie.com/embed/Y1sbfpds2Ms" title="AntiCopyPaster 2.0 demonstration video" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-        </div>
-
         <div class="row">
           <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
             <div style="--accent: #1f7ae0" class="icon-box iconbox-blue">
@@ -123,6 +118,9 @@
               <h4><a href="https://se4airesearch.github.io/AntiCopyPaster-Website/">Code Clone and Refactoring</a></h4>
               <p class="card-summary">Catching duplicated code as it is pasted, and refactoring it inside the IDE.</p>
               <ul class="card-tags"><li>Code clones</li><li>Extract Method</li><li>AntiCopyPaster</li></ul>
+              <div class="ratio ratio-16x9 card-video">
+                <iframe src="https://www.youtube-nocookie.com/embed/Y1sbfpds2Ms" title="AntiCopyPaster 2.0 demonstration video" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
               <details>
                 <summary>Read more</summary>
                 <p>Our research aims to bridge the gap between these refactoring techniques and their application in practice. To do so, we focused on investigating the effectiveness of detecting and extracting code clones without disrupting the developer’s workflow by developing an IntelliJ IDEA plugin to recommend just-in-time Extract Method refactoring. We call it the AntiCopyPaster tool.</p>
@@ -146,6 +144,10 @@
               <h4>Large Language Models and Code Quality</h4>
               <p class="card-summary">How AI models can find problems in code, refactor it and keep it maintainable.</p>
               <ul class="card-tags"><li>LLMs</li><li>Refactoring</li><li>Maintainability</li></ul>
+              <a class="ratio ratio-16x9 card-video card-figure" href="assets/img/research/llm-agent-refactoring-approach.png">
+                <img src="assets/img/research/llm-agent-refactoring-approach.png" alt="Study design comparing how coding agents and humans refactor in pull requests: data source, preprocessing and analysis">
+              </a>
+              <p class="card-hint">Click the figure to enlarge</p>
               <details>
                 <summary>Read more</summary>
                 <p>Our research explores how Large Language Models (LLMs) like ChatGPT and DeepSeek are transforming code quality. This project investigates how AI can enhance software development by detecting issues, refactoring code, and improving maintainability. We are interested in cutting-edge AI applications and work on impactful research that bridges machine learning and software engineering.</p>
@@ -189,6 +191,9 @@
               <h4><a href="https://refactorings.github.io/education/">Code Quality in Computing Education</a></h4>
               <p class="card-summary">Resources and tools that help educators teach and students learn code quality.</p>
               <ul class="card-tags"><li>Education</li><li>Teaching tools</li><li>Learning</li></ul>
+              <div class="ratio ratio-16x9 card-video">
+                <iframe src="https://www.youtube-nocookie.com/embed/VOJcB3qcLJY" title="Code quality in computing education demonstration video" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
               <details>
                 <summary>Read more</summary>
                 <p>Our research aims to advance the field of computing education through innovative research, collaboration, and dissemination of knowledge. The goal is to build platform to help educators find a wealth of resources, including latest research findings, educational tools, and information about ongoing projects. We are dedicated to exploring effective teaching methodologies, understanding student learning processes, and developing technologies that enhance the educational experience.</p>
@@ -250,6 +255,9 @@
               <h4><a href="https://se4airesearch.github.io/DataLeakage_Website_Fall2023/">Data Leakage in Machine Learning Pipelines</a></h4>
               <p class="card-summary">Helping data scientists detect leaked data in their Python code.</p>
               <ul class="card-tags"><li>Machine learning</li><li>Data leakage</li><li>Leakage Detector</li></ul>
+              <div class="ratio ratio-16x9 card-video">
+                <iframe src="https://www.youtube-nocookie.com/embed/7YiYVBiID_8" title="Leakage Detector demonstration video" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
               <details>
                 <summary>Read more</summary>
                 <p>Data leakage is a critical issue in machine learning pipelines that occurs when information from the target variable (the variable we want to predict) unintentionally leaks into the features used to train the model. Preventing data leakage in machine learning pipelines requires a careful understanding of the data, rigorous feature engineering, and robust evaluation techniques to ensure the model’s integrity and generalizability. the goal of this project is to aid data scientists with the detection of leaked data in their code. This is done through the implementation Leakage Detector, a plugin that parses Python code to search for patterns of data leakage.</p>
@@ -329,6 +337,7 @@
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script>GLightbox({ selector: '.card-figure' });</script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/purecounter/purecounter.js"></script>
