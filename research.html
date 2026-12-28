@@ -47,9 +47,6 @@
   #services .card-tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0; margin: 14px 0; }
   #services .card-tags li { font-size: 12px; font-weight: 600; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 20px; }
   #services .card-video { margin-bottom: 14px; border-radius: 8px; overflow: hidden; }
-  #services .card-figure { border: 1px solid #ddd; background: #fff; cursor: zoom-in; }
-  #services .card-figure img { object-fit: contain; }
-  #services .card-hint { font-size: 12px; color: #777; margin: -8px 0 12px; }
   #services summary { cursor: pointer; color: var(--accent); font-weight: 600; }
   #services details p { margin-top: 10px; text-align: left; }
   #services .card-link { display: inline-block; margin-top: 14px; padding: 6px 18px; border-radius: 20px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; }
@@ -144,10 +141,6 @@
               <h4>Large Language Models and Code Quality</h4>
               <p class="card-summary">How AI models can find problems in code, refactor it and keep it maintainable.</p>
               <ul class="card-tags"><li>LLMs</li><li>Refactoring</li><li>Maintainability</li></ul>
-              <a class="ratio ratio-16x9 card-video card-figure" href="assets/img/research/llm-agent-refactoring-approach.png">
-                <img src="assets/img/research/llm-agent-refactoring-approach.png" alt="Study design comparing how coding agents and humans refactor in pull requests: data source, preprocessing and analysis">
-              </a>
-              <p class="card-hint">Click the figure to enlarge</p>
               <details>
                 <summary>Read more</summary>
                 <p>Our research explores how Large Language Models (LLMs) like ChatGPT and DeepSeek are transforming code quality. This project investigates how AI can enhance software development by detecting issues, refactoring code, and improving maintainability. We are interested in cutting-edge AI applications and work on impactful research that bridges machine learning and software engineering.</p>
@@ -337,7 +330,6 @@
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script>GLightbox({ selector: '.card-figure' });</script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/purecounter/purecounter.js"></script>
