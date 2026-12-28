@@ -1114,3 +1114,22 @@ section {
 #footer .credits a {
   color: #34b7a7;
 }
+/* Highlighted Research tab */
+.navbar a[href="research.html"],
+.navbar a[href="research.html"]:hover,
+.navbar a[href="research.html"]:focus {
+  color: #fff;
+  background: #17796d;
+  border-radius: 20px;
+  padding: 7px 16px;
+  animation: research-pulse 1.6s ease-out 3;
+}
+.navbar a[href="research.html"]:hover { background: #105c53; }
+.navbar-mobile a[href="research.html"] { margin: 4px 20px; justify-content: center; }
+@keyframes research-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(23, 121, 109, 0.6); }
+  100% { box-shadow: 0 0 0 12px rgba(23, 121, 109, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar a[href="research.html"] { animation: none; }
+}
