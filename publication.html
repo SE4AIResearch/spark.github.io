@@ -108,6 +108,11 @@
 
         <div class="section-title">
           <h2>Publications</h2>
+          <div id="pub-filter" class="d-flex flex-wrap justify-content-center align-items-center gap-3 mb-4">
+            <label>Type <select id="pub-type" class="form-select form-select-sm d-inline-block w-auto ms-1"><option value="">All types</option></select></label>
+            <label>Year <select id="pub-year" class="form-select form-select-sm d-inline-block w-auto ms-1"><option value="">All years</option></select></label>
+            <span id="pub-count" class="text-muted" aria-live="polite"></span>
+          </div>
           <h1 align="left"><strong>Books Edited</strong>/<strong> Book Chapters</strong></h1>
           <p align="left"><strong>2020</strong></p>
           <div align="left">
@@ -594,6 +599,62 @@ ComputiNg, 10 pages, 2025 [CASCON][<strong style="color: blue;">Class B</strong>
 
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <script>
+  // Publication filters: types come from the <h1> headings and years from the year lines,
+  // so new entries are picked up automatically.
+  (function () {
+    var root = document.querySelector('#contact .section-title');
+    var typeSelect = document.getElementById('pub-type');
+    var yearSelect = document.getElementById('pub-year');
+    var items = [], years = [], type = null, year = '';
+
+    root.querySelectorAll('ol').forEach(function (ol) {
+      var n = ol.start;
+      Array.prototype.forEach.call(ol.children, function (li) {
+        if (li.tagName === 'LI') li.value = n++; // keep each number when others are hidden
+      });
+    });
+
+    root.querySelectorAll('h1, p, li').forEach(function (el) {
+      var text = el.textContent.trim();
+      if (el.tagName === 'H1') {
+        type = { name: text.replace(/\s+/g, ' '), heading: el };
+        year = '';
+        typeSelect.add(new Option(type.name, type.name));
+      } else if (el.tagName === 'P' && /^\d{4}$/.test(text)) {
+        year = text;
+        if (years.indexOf(year) < 0) years.push(year);
+        items.push({ el: el, type: type, year: year, isYear: true });
+      } else if (el.tagName === 'LI' && type) {
+        items.push({ el: el, type: type, year: year });
+      }
+    });
+
+    years.sort().reverse().forEach(function (y) { yearSelect.add(new Option(y, y)); });
+
+    function apply() {
+      var shown = items.filter(function (i) {
+        return !i.isYear &&
+          (!typeSelect.value || i.type.name === typeSelect.value) &&
+          (!yearSelect.value || i.year === yearSelect.value);
+      });
+      items.forEach(function (i) {
+        var visible = i.isYear
+          ? shown.some(function (s) { return s.type === i.type && s.year === i.year; })
+          : shown.indexOf(i) >= 0;
+        i.el.style.display = visible ? '' : 'none';
+        if (!i.isYear) i.type.heading.style.display = shown.some(function (s) { return s.type === i.type; }) ? '' : 'none';
+      });
+      document.getElementById('pub-count').textContent =
+        shown.length ? shown.length + (shown.length === 1 ? ' publication' : ' publications') : 'No publications match.';
+    }
+
+    typeSelect.addEventListener('change', apply);
+    yearSelect.addEventListener('change', apply);
+    apply();
+  })();
+  </script>
 
 </body>
 
